@@ -27,112 +27,255 @@ palette in :root
     --highlight-muted: #403d52;
     --highlight-high: #524f67;
 
-    font-family: Pier Sans, ui-sans-serif, system-ui, -apple-system,
-        BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans,
-        sans-serif, "Apple Color Emoji", "Segoe UI Emoji", Segoe UI Symbol,
-        "Noto Color Emoji";
-    font-weight: initial;
+  font-family:
+    Pier Sans,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    Segoe UI,
+    Roboto,
+    Helvetica Neue,
+    Arial,
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Noto Color Emoji";
+  font-weight: initial;
 
-    background-color: var(--base);
+  background-color: var(--base);
 }
+
+/* Slide section base & override accidental background/theme overrides */
+section {
+  background-color: var(--base) !important;
+  background-image: none !important;
+  color: var(--text);
+}
+
 /* Common style */
 h1 {
-    color: var(--rose);
-    padding-bottom: 2mm;
-    margin-bottom: 12mm;
+  color: var(--rose);
+  padding-bottom: 2mm;
+  margin-bottom: 12mm;
 }
 h2 {
-    color: var(--rose);
+  color: var(--rose);
 }
 h3 {
-    color: var(--rose);
+  color: var(--rose);
 }
 h4 {
-    color: var(--rose);
+  color: var(--rose);
 }
 h5 {
-    color: var(--rose);
+  color: var(--rose);
 }
 h6 {
-    color: var(--rose);
+  color: var(--rose);
 }
 a {
-    color: var(--iris);
+  color: var(--iris);
 }
 p {
-    font-size: 20pt;
-    font-weight: 600;
-    color: var(--text);
+  font-size: 20pt;
+  font-weight: 600;
+  color: var(--text);
 }
 code {
-    color: var(--text);
-    background-color: var(--highlight-muted);
+  color: var(--text);
+  background-color: var(--highlight-muted);
 }
 text {
-    color: var(--text);
+  color: var(--text);
 }
 ul {
-    color: var(--subtle);
+  color: var(--subtle);
 }
 li {
-    color: var(--subtle);
+  color: var(--subtle);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
+
+/* Fix li:hover (#d9fc52 / backdrop invert) to fixed Rosé Pine Moon palette */
+section li:hover,
+section ul li:hover,
+section ol li:hover {
+  background-color: var(--overlay) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  color: var(--gold) !important;
+}
+
+/* Table styling in Rosé Pine Moon (overrides default black/white zebra stripes) */
+section table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--base) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--highlight-muted) !important;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+section thead th,
+section table th {
+  background-color: var(--overlay) !important;
+  color: var(--gold) !important;
+  font-weight: 600;
+  border-bottom: 2px solid var(--highlight-high) !important;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+section tbody td,
+section table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--highlight-muted) !important;
+  background-color: var(--base) !important;
+  color: var(--text) !important;
+}
+
+section tbody tr:nth-child(odd),
+section tbody tr:nth-child(odd) td {
+  background-color: var(--base) !important;
+}
+
+section tbody tr:nth-child(even),
+section tbody tr:nth-child(even) td {
+  background-color: var(--surface) !important;
+}
+
+section tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+section tbody tr:hover,
+section tbody tr:hover td {
+  background-color: var(--highlight-muted) !important;
+}
+
+section table code {
+  background-color: var(--overlay) !important;
+  color: var(--foam) !important;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
 img {
-    background-color: var(--highlight-low);
+  background-color: var(--highlight-low);
 }
 strong {
-    color: var(--text);
-    font-weight: inherit;
-    font-weight: 800;
+  color: var(--text);
+  font-weight: inherit;
+  font-weight: 800;
 }
 mjx-container {
-    color: var(--text);
+  color: var(--text);
 }
 marp-pre {
-    background-color: var(--overlay);
-    border-color: var(--highlight-high);
+  background-color: var(--overlay);
+  border-color: var(--highlight-high);
 }
 
 /* Code blok */
 .hljs-comment {
-    color: var(--muted);
+  color: var(--muted);
 }
 .hljs-attr {
-    color: var(--foam);
+  color: var(--foam);
 }
 .hljs-punctuation {
-    color: var(--subtle);
+  color: var(--subtle);
 }
 .hljs-string {
-    color: var(--gold);
+  color: var(--gold);
 }
 .hljs-title {
-    color: var(--foam);
+  color: var(--foam);
 }
 .hljs-keyword {
-    color: var(--pine);
+  color: var(--pine);
 }
 .hljs-variable {
-    color: var(--text);
+  color: var(--text);
 }
 .hljs-literal {
-    color: var(--rose);
+  color: var(--rose);
 }
 .hljs-type {
-    color: var(--love);
+  color: var(--love);
 }
 .hljs-number {
-    color: var(--gold);
+  color: var(--gold);
 }
 .hljs-built_in {
-    color: var(--love);
+  color: var(--love);
 }
 .hljs-params {
-    color: var(--iris);
+  color: var(--iris);
 }
 .hljs-symbol {
-    color: var(--foam);
+  color: var(--foam);
 }
 .hljs-meta {
-    color: var(--subtle);
+  color: var(--subtle);
+}
+
+section em,
+section i,
+em,
+i {
+  background-color: transparent !important;
+  color: var(--iris) !important;
+  font-style: italic !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Highlight / Mark */
+section mark,
+section .hl,
+section .hl-gold {
+  background-color: var(--gold) !important;
+  color: var(--base) !important;
+  padding: 0.06em 0.35em !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+section .hl-rose {
+  background-color: var(--rose) !important;
+  color: var(--base) !important;
+  padding: 0.06em 0.35em !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+section .hl-iris {
+  background-color: var(--iris) !important;
+  color: var(--base) !important;
+  padding: 0.06em 0.35em !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+section .hl-foam {
+  background-color: var(--foam) !important;
+  color: var(--base) !important;
+  padding: 0.06em 0.35em !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
